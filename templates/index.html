@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğrenci Arama</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; margin: 5px; font-size: 16px; }
+        table { margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; }
+    </style>
+</head>
+<body>
+    <h2>Öğrenci Bilgisi Ara</h2>
+
+    <form method="POST">
+        <input type="text" name="ad" placeholder="Ad gir (örnek: Nehir)" required>
+        <button type="submit">Ara</button>
+    </form>
+
+    {% if result %}
+        {% if result is string %}
+            <p>{{ result }}</p>
+        {% else %}
+            <h3>Sonuçlar:</h3>
+            <table>
+                <tr><th>ID</th><th>Ad</th><th>Soyad</th><th>Yaş</th><th>Bölüm</th></tr>
+                {% for ogr in result %}
+                    <tr>
+                        <td>{{ ogr[0] }}</td>
+                        <td>{{ ogr[1] }}</td>
+                        <td>{{ ogr[2] }}</td>
+                        <td>{{ ogr[3] }}</td>
+                        <td>{{ ogr[4] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
