@@ -30,7 +30,7 @@ flask-postgres-student-app/
 
 ---
 
-## 🧰 Kullanılan Teknolojiler
+## Kullanılan Teknolojiler
 - **Python 3.x**
 - **Flask**
 - **PostgreSQL**
